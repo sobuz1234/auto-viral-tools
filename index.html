@@ -29,20 +29,19 @@ const scoreboards=[{sport:'soccer',name:'English Premier League',url:'https://si
 function drawMatches(){const filter=$('sportFilter').value;const list=allMatches.filter(x=>!filter||x.sport===filter).sort((a,b)=>(a.state==='LIVE'?-1:0)-(b.state==='LIVE'?-1:0));const feature=list.find(x=>x.state==='LIVE')||list[0];$('matchSpotlight').innerHTML=feature?'<div class="meta">FEATURED MATCH · '+safe(feature.state)+'</div><h2>'+safe(feature.away)+' vs '+safe(feature.home)+'</h2><p>'+safe(feature.league)+' · '+safe(feature.score||feature.date||'')+'</p><a class="btn alt" href="'+safe(feature.link)+'" target="_blank" rel="noopener">Match details ↗</a>':'No featured match currently available.';$('matchCards').innerHTML=list.slice(0,36).map(x=>'<article class="card"><div class="body"><div class="meta">'+safe(x.league)+' · '+safe(x.state)+'</div><h3>'+safe(x.away)+' vs '+safe(x.home)+'</h3><p>'+safe(x.score||x.date||'Schedule not listed')+'</p><p>'+safe(x.status)+'</p><a class="btn alt" href="'+safe(x.link)+'" target="_blank" rel="noopener">Official match details ↗</a></div></article>').join('');}
 async function loadMatchScores(){const status=$('matchStatus');status.textContent='Loading current fixtures and scores…';const results=await Promise.allSettled(scoreboards.map(async src=>{const r=await fetch(src.url);if(!r.ok)throw Error('scoreboard unavailable');const j=await r.json();return (j.events||[]).map(ev=>{const c=ev.competitions?.[0]||{},teams=c.competitors||[],away=teams.find(t=>t.homeAway==='away')||teams[0]||{},home=teams.find(t=>t.homeAway==='home')||teams[1]||{};return {sport:src.sport,league:src.name,state:ev.status?.type?.state==='in'?'LIVE':(ev.status?.type?.shortDetail||ev.status?.type?.detail||'Scheduled'),away:away.team?.displayName||'Away team',home:home.team?.displayName||'Home team',score:(away.score!==undefined?away.score:'—')+' - '+(home.score!==undefined?home.score:'—'),date:ev.date||'',status:ev.status?.type?.detail||'',link:ev.links?.[0]?.href||'https://www.espn.com/'};})}));allMatches=results.flatMap(x=>x.status==='fulfilled'?x.value:[]);drawMatches();const good=results.filter(x=>x.status==='fulfilled').length;status.textContent=good+' of '+scoreboards.length+' score feeds loaded. Fixtures and scores are informational; this does not mean a live video stream is authorized.';}
 
+function durationSeconds(v){if(typeof v==='number')return v;const p=String(v||'').trim().split(':').map(Number);if(!p.length||p.some(Number.isNaN))return 0;return p.reduce((a,n)=>a*60+n,0)}
 async function loadReels(){
- if(reelLoading)return;reelLoading=true;
- $('reelStatus').textContent='Finding short videos with open licenses…';
- $('reelMore').style.display='none';
- const q='mediatype:movies AND runtime:[1 TO 180] AND (licenseurl:"https://creativecommons.org/publicdomain/zero/1.0/" OR licenseurl:"http://creativecommons.org/publicdomain/zero/1.0/" OR licenseurl:"https://creativecommons.org/publicdomain/mark/1.0/" OR licenseurl:"http://creativecommons.org/publicdomain/mark/1.0/" OR licenseurl:"https://creativecommons.org/licenses/by/4.0/" OR licenseurl:"http://creativecommons.org/licenses/by/4.0/")';
- const fields='identifier,title,description,subject,creator,licenseurl,runtime,year';
+ if(reelLoading)return;reelLoading=true;$('reelStatus').textContent='Finding short videos with open licenses…';$('reelMore').style.display='none';
+ const q='mediatype:movies AND (licenseurl:"https://creativecommons.org/publicdomain/zero/1.0/" OR licenseurl:"http://creativecommons.org/publicdomain/zero/1.0/" OR licenseurl:"https://creativecommons.org/publicdomain/mark/1.0/" OR licenseurl:"http://creativecommons.org/publicdomain/mark/1.0/" OR licenseurl:"https://creativecommons.org/licenses/by/4.0/" OR licenseurl:"http://creativecommons.org/licenses/by/4.0/")';
+ const fields='identifier,title,description,subject,creator,licenseurl,runtime,year,downloads';
  try{
-  const u=API+'?q='+encodeURIComponent(q)+'&fl[]='+fields.split(',').join('&fl[]=')+'&sort[]='+encodeURIComponent('downloads desc')+'&rows=30&page='+reelPage+'&output=json';
+  const u=API+'?q='+encodeURIComponent(q)+'&fl[]='+fields.split(',').join('&fl[]=')+'&sort[]='+encodeURIComponent('downloads desc')+'&rows=100&page='+reelPage+'&output=json';
   const r=await fetch(u);if(!r.ok)throw Error('source unavailable');const j=await r.json();
-  const docs=(j.response?.docs||[]).filter(x=>reelAllowed.includes(clean(x.licenseurl))&&Number(x.runtime)>0&&Number(x.runtime)<=180);
+  const docs=(j.response?.docs||[]).filter(x=>reelAllowed.includes(clean(x.licenseurl))&&durationSeconds(x.runtime)>0&&durationSeconds(x.runtime)<=180);
   reels=reels.concat(docs.filter(x=>!reels.some(y=>y.identifier===x.identifier)));
-  renderReels();$('reelStatus').textContent=reels.length?reels.length+' short videos found. Choose one to watch from its source.':'No matching short videos returned right now. Try again later.';
-  $('reelMore').style.display=(j.response?.docs?.length===30)?'inline-block':'none';
- }catch(e){$('reelStatus').textContent='Could not load short videos right now. Please try again later.'}
+  renderReels();$('reelStatus').textContent=reels.length?reels.length+' licensed short videos found. Press Play on a video to load it here.':'No short videos with a verified license and duration were returned. Try Load more or another category.';
+  $('reelMore').style.display=(j.response?.docs?.length===100)?'inline-block':'none';
+ }catch(e){$('reelStatus').textContent='Short-video catalogue is temporarily unavailable. Please try again later.'}
  finally{reelLoading=false}
 }
 window.playReel=(id,title)=>{$('reelPlayingTitle').textContent='Now playing: '+title;$('reelFrame').src='https://archive.org/embed/'+encodeURIComponent(id);$('reelFrame').scrollIntoView({behavior:'smooth',block:'center'})};
