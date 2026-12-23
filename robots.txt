@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sobuz1234.github.io/auto-viral-tools/sitemap.xml
