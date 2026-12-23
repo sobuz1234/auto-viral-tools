@@ -45,11 +45,12 @@ async function loadReels(){
  }catch(e){$('reelStatus').textContent='Could not load short videos right now. Please try again later.'}
  finally{reelLoading=false}
 }
+window.playReel=(id,title)=>{$('reelPlayingTitle').textContent='Now playing: '+title;$('reelFrame').src='https://archive.org/embed/'+encodeURIComponent(id);$('reelFrame').scrollIntoView({behavior:'smooth',block:'center'})};
 function renderReels(){
  const q=$('reelSearch').value.toLowerCase(),cat=$('reelCategory').value;
  let list=reels.filter(x=>{const hay=[x.title,x.description,x.subject,x.creator].map(clean).join(' ').toLowerCase();return (!q||hay.includes(q))&&(!cat||hay.includes(cat)|| (cat==='music'&&/music|dance|song/.test(hay))||(cat==='nature'&&/nature|animal|wildlife/.test(hay))||(cat==='education'&&/science|education|learning/.test(hay))||(cat==='travel'&&/travel|tourism|place/.test(hay))||(cat==='art'&&/art|culture/.test(hay))||(cat==='comedy'&&/comedy|funny|humor/.test(hay))||(cat==='animation'&&/animation|cartoon/.test(hay))||(cat==='sports'&&/sport|football|basketball/.test(hay)))});
  if($('reelSort').value==='title')list.sort((a,b)=>clean(a.title).localeCompare(clean(b.title)));
- $('reelCards').innerHTML=list.map(x=>'<article class="card"><div class="poster">▶️</div><div class="body"><div class="meta">SHORT VIDEO · '+safe(x.runtime)+' sec</div><h3>'+safe(x.title||x.identifier)+'</h3><p>'+safe(clean(x.subject).slice(0,100)||'Open-license short video')+'</p><a class="btn" href="https://archive.org/details/'+encodeURIComponent(x.identifier)+'" target="_blank" rel="noopener">Watch at source ↗</a><p><a href="https://archive.org/metadata/'+encodeURIComponent(x.identifier)+'" target="_blank" rel="noopener">Check license & details</a></p></div></article>').join('');
+ $('reelCards').innerHTML=list.map(x=>'<article class="card"><div class="poster">▶️</div><div class="body"><div class="meta">SHORT VIDEO · '+safe(x.runtime)+' sec</div><h3>'+safe(x.title||x.identifier)+'</h3><p>'+safe(clean(x.subject).slice(0,100)||'Open-license short video')+'</p><button class="btn" onclick="playReel(\''+safe(x.identifier)+'\',\''+safe(x.title||x.identifier).replace(/'/g,'')+'\')">▶ Play reel</button><p><a href="https://archive.org/metadata/'+encodeURIComponent(x.identifier)+'" target="_blank" rel="noopener">Check license & details</a></p></div></article>').join('');
  if(!list.length)$('reelCards').innerHTML='<div class="empty">No videos match this filter yet. Try All categories or another search.</div>';
 }
 
