@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "sport": "Football",
+    "title": "FIFA+ — Official live football",
+    "competition": "International football · availability varies by country",
+    "publisher": "FIFA",
+    "rightsVerified": true,
+    "status": "official",
+    "watchUrl": "https://www.plus.fifa.com/en/"
+  },
+  {
+    "sport": "Cricket",
+    "title": "ICC.tv — Official cricket coverage",
+    "competition": "International cricket · selected live events and replays",
+    "publisher": "International Cricket Council",
+    "rightsVerified": true,
+    "status": "official",
+    "watchUrl": "https://www.icc.tv/"
+  },
+  {
+    "sport": "Basketball",
+    "title": "NBA League Pass — Official live games",
+    "competition": "NBA · subscription and regional restrictions may apply",
+    "publisher": "NBA",
+    "rightsVerified": true,
+    "status": "official",
+    "watchUrl": "https://www.nba.com/watch/league-pass"
+  },
+  {
+    "sport": "Motorsport",
+    "title": "F1 TV — Official Formula 1 coverage",
+    "competition": "Formula 1 · subscription and regional restrictions may apply",
+    "publisher": "Formula 1",
+    "rightsVerified": true,
+    "status": "official",
+    "watchUrl": "https://www.formula1.com/en/subscribe-to-f1-tv"
+  },
+  {
+    "sport": "Olympics",
+    "title": "Olympics — Official live coverage",
+    "competition": "Live events when available in your region",
+    "publisher": "Olympics",
+    "rightsVerified": true,
+    "status": "official",
+    "watchUrl": "https://olympics.com/en/live"
+  },
+  {
+    "sport": "American Football",
+    "title": "NFL+ — Official NFL coverage",
+    "competition": "NFL · subscription and regional restrictions may apply",
+    "publisher": "NFL",
+    "rightsVerified": true,
+    "status": "official",
+    "watchUrl": "https://www.nfl.com/plus/"
+  }
+]

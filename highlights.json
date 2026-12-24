@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "sport": "Football",
+    "title": "FIFA — Official match highlights",
+    "publisher": "FIFA",
+    "rightsVerified": true,
+    "watchUrl": "https://www.youtube.com/@FIFA/videos"
+  },
+  {
+    "sport": "Cricket",
+    "title": "ICC — Official cricket highlights",
+    "publisher": "International Cricket Council",
+    "rightsVerified": true,
+    "watchUrl": "https://www.youtube.com/@ICC/videos"
+  },
+  {
+    "sport": "Basketball",
+    "title": "NBA — Official game highlights",
+    "publisher": "NBA",
+    "rightsVerified": true,
+    "watchUrl": "https://www.youtube.com/@NBA/videos"
+  },
+  {
+    "sport": "Motorsport",
+    "title": "Formula 1 — Official race highlights",
+    "publisher": "Formula 1",
+    "rightsVerified": true,
+    "watchUrl": "https://www.youtube.com/@Formula1/videos"
+  },
+  {
+    "sport": "MMA",
+    "title": "UFC — Official fight highlights",
+    "publisher": "UFC",
+    "rightsVerified": true,
+    "watchUrl": "https://www.youtube.com/@ufc/videos"
+  },
+  {
+    "sport": "Olympics",
+    "title": "Olympics — Official event highlights",
+    "publisher": "Olympics",
+    "rightsVerified": true,
+    "watchUrl": "https://www.youtube.com/@Olympics/videos"
+  }
+]
