@@ -6,15 +6,17 @@
 </style></head><body><header class="top"><nav><a class="logo" href="index.html"><b>REEL</b>NOVA</a><div class="navlinks"><a href="index.html">Home</a><a href="movies.html">Movies</a><a href="reels.html">Short Reels</a><a href="sports.html">Sports</a><a href="live.html">Match Live</a><a href="highlights.html">Match Highlights</a></div></nav></header>
 <main><div class="eyebrow">SPORTS VIDEO</div><h1>Match Highlights</h1><p class="muted">Watch match highlights from official leagues and rights holders. Each link opens the publisher's own video library; availability and regional access are controlled by that publisher.</p><div class="notice" id="status">Loading official highlights…</div><div class="grid" id="items"></div></main>
 <script>
-async function load(){
+const channelPlaylists=[
+ {sport:'Football',title:'FIFA — Match highlights',publisher:'FIFA',playlist:'UUpcTrCXblq78GZrTUTLWeBw'},
+ {sport:'Basketball',title:'NBA — Game highlights',publisher:'NBA',playlist:'UUWJ2lWNubArHWmf3FIHbfcQ'},
+ {sport:'Motorsport',title:'Formula 1 — Race highlights',publisher:'Formula 1',playlist:'UUB_qr75-ydfv7FRx4B7DvWg'},
+ {sport:'MMA',title:'UFC — Fight highlights',publisher:'UFC',playlist:'UUvgfXK4nTYKudb0rFR6noLA'},
+ {sport:'Olympics',title:'Olympics — Event highlights',publisher:'Olympics',playlist:'UUEg25rdRZXg32iwai6N6l0w'}
+];
+function load(){
  const status=document.getElementById('status'),items=document.getElementById('items');
- try{
-  const r=await fetch('highlights.json?'+Date.now());if(!r.ok)throw Error('feed unavailable');
-  const data=await r.json();const list=(Array.isArray(data)?data:[]).filter(x=>x.rightsVerified===true&&x.watchUrl&&/^https:\/\//i.test(x.watchUrl));
-  if(!list.length){status.textContent='Official highlight sources are not available right now.';return;}
-  status.textContent=list.length+' official highlight video libraries connected.';
-  items.innerHTML=list.map(x=>'<article class="card"><div class="body"><div class="tag">OFFICIAL '+String(x.sport||'SPORT').toUpperCase()+'</div><h3>'+String(x.title||'Match highlights').replace(/[&<>]/g,'')+'</h3><p class="muted">'+String(x.publisher||'Official publisher').replace(/[&<>]/g,'')+'</p><a class="btn" href="'+x.watchUrl+'" target="_blank" rel="noopener">▶ Watch highlights ↗</a></div></article>').join('');
- }catch(e){status.textContent='Could not load official highlights. Please refresh later.';}
+ status.textContent='Loading official highlight videos inside ReelNova…';
+ items.innerHTML=channelPlaylists.map(x=>'<article class="card"><iframe loading="lazy" title="'+x.title+'" src="https://www.youtube-nocookie.com/embed/videoseries?list='+x.playlist+'&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="body"><div class="tag">OFFICIAL '+x.sport.toUpperCase()+'</div><h3>'+x.title+'</h3><p class="muted">'+x.publisher+' · videos play here on ReelNova</p><a class="btn" href="https://www.youtube.com/playlist?list='+x.playlist+'" target="_blank" rel="noopener">Open playlist on YouTube if playback is blocked ↗</a></div></article>').join('');
+ status.textContent=channelPlaylists.length+' official highlight playlists embedded on this page. Some videos may be blocked by their publisher or region.';
 }
-load();
-</script></script></body></html>
+</script></body></html>
